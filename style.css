@@ -1,0 +1,153 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f4f4;
+  color: #222222;
+  line-height: 1.6;
+}
+
+/* ---- HEADER (flexbox puts name on left, menu on right) ---- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 20px 40px;
+  border-bottom: 3px solid #d4af37; /* Chelsea gold underline */
+}
+
+.logo {
+  font-size: 22px;
+  color: #034694; /* Chelsea royal blue */
+}
+
+/* The menu links sit in a row */
+.menu {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #222222;
+}
+
+/* Hover effect for the menu links (required by the rubric) */
+.menu a:hover {
+  color: #034694;
+}
+
+/* ---- HERO ---- */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #ffffff;
+}
+
+.hero h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  max-width: 500px;
+  margin: 0 auto 20px auto; /* centers the paragraph */
+  color: #555555;
+}
+
+/* ---- Button (used in hero and form) ---- */
+.button,
+#update-btn {
+  background-color: #034694;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.button:hover,
+#update-btn:hover {
+  background-color: #022d63; /* a little darker on hover */
+}
+
+/* SECTIONS shared spacing */
+section {
+  padding: 50px 40px;
+  text-align: center;
+}
+
+section h2 {
+  margin-bottom: 25px;
+}
+
+/* ---- SERVICES (grid: boxes line up in a row, wrap on mobile) ----
+   auto-fit + minmax means: fit as many 250px boxes as possible,
+   and drop to fewer columns automatically on small screens. */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.service {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 25px;
+}
+
+.service h3 {
+  color: #034694;
+  margin-bottom: 10px;
+}
+
+/* Hover effect for the service boxes (required by the rubric) */
+.service:hover {
+  border-color: #034694;
+}
+
+/* ---- CUSTOMIZE form ---- */
+#headline-input {
+  padding: 10px;
+  font-size: 16px;
+  width: 280px;
+  max-width: 80%;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  margin-right: 8px;
+}
+
+/* ---- FOOTER ---- */
+footer {
+  background-color: #ffffff;
+  text-align: center;
+  padding: 40px 20px;
+  border-top: 2px solid #034694;
+}
+
+footer p {
+  margin-bottom: 5px;
+}
+
+/* ---- RESPONSIVE: stack the header on small screens ----
+   When the screen is 600px wide or less, put the name on top
+   of the menu instead of side by side. */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
